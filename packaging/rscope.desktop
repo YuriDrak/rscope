@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=rscope
+GenericName=Audio Oscilloscope
+Comment=Real-time multi-scope audio oscilloscope
+Exec=rscope --windowed
+Icon=rscope
+Terminal=false
+Categories=AudioVideo;Audio;Engineering;
+Keywords=oscilloscope;scope;audio;lissajous;waveform;
+StartupWMClass=rscope

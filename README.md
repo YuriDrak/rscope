@@ -53,6 +53,16 @@ Full-screen, multi-scope audio oscilloscope written in Rust. Primary target: **R
 
 ---
 
+## Install (Debian / Ubuntu / Raspberry Pi OS)
+
+Download the `.deb` for your architecture from the [Releases](https://github.com/YuriDrak/rscope/releases) page, then:
+
+```bash
+sudo apt install ./rscope_0.1.0_amd64.deb
+```
+
+It needs glibc ≥ 2.35 (Debian 12+, Ubuntu 22.04+, Raspberry Pi OS bookworm/trixie). To build a package yourself, run `scripts/build-deb.sh` (native). For the Pi, run `scripts/cross-build-aarch64.sh && scripts/build-deb.sh aarch64-unknown-linux-gnu`. The packages are written to `dist/`.
+
 ## 2. Building
 
 Requires Rust ≥ 1.88 (edition 2024). Install with [rustup](https://rustup.rs).
