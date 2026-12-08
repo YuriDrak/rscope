@@ -1,0 +1,50 @@
+[package]
+name = "rscope"
+version = "0.1.0"
+edition = "2024"
+description = "Real-time multi-channel audio oscilloscope for Linux (Raspberry Pi 3B and x86_64), OpenGL ES 2.0"
+license = "MIT OR Apache-2.0"
+
+[features]
+default = ["pipewire", "pulseaudio"]
+# Native PipeWire host (needs libpipewire-0.3-dev + clang/libclang at build time).
+pipewire = ["cpal/pipewire"]
+# Native PulseAudio host (pure Rust client, no build deps).
+pulseaudio = ["cpal/pulseaudio"]
+# JACK host (needs libjack-jackd2-dev or pipewire-jack at build time).
+jack = ["cpal/jack"]
+# Ask cpal to promote the audio thread to real-time priority (needs rtprio limits).
+realtime = ["cpal/realtime"]
+
+[dependencies]
+eframe = { version = "0.38", default-features = false, features = ["glow", "wayland", "x11", "default_fonts"] }
+egui = { version = "0.38", default-features = false }
+cpal = "0.18"
+rtrb = "0.4"
+serde = { version = "1", features = ["derive"] }
+toml = "1"
+dirs = "7"
+log = "0.4"
+env_logger = { version = "0.11", default-features = false, features = ["auto-color", "humantime"] }
+
+[lib]
+name = "rscope"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rscope"
+path = "src/main.rs"
+
+[[bin]]
+name = "rscope-bench"
+path = "src/bin/bench.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 2

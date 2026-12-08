@@ -1,0 +1,6 @@
+#!/bin/sh
+# Alternative to cage: bare X11, no window manager, no desktop.
+#   sudo apt install xserver-xorg xinit
+#   startx ./packaging/xinitrc -- -nocursor
+xset s off -dpms        # no screen blanking
+exec /usr/local/bin/rscope

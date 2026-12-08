@@ -1,0 +1,49 @@
+# Example ~/.config/rscope/config.toml for a Raspberry Pi 3B with a USB audio
+# interface, using ALSA directly (lowest latency, no sound server needed).
+# Find your device id with:  rscope --list-devices
+#
+# Only the keys you set are needed; everything else takes its default.
+
+[audio]
+host = "ALSA"
+# plughw converts formats (many USB interfaces only do 24-bit packed); use hw: for
+# bit-exact capture if the device supports S16/S32/F32.
+input_device = "alsa:plughw:CARD=Device,DEV=0"
+output_device = "alsa:plughw:CARD=Device,DEV=0"
+sample_rate = 48000
+buffer_frames = 256          # 5.3 ms; try 128 if you see no xruns
+input_channels = 0           # all channels of the device
+passthrough = true
+passthrough_map = [0, 1]     # out 1 <- in 1, out 2 <- in 2
+passthrough_buffer_ms = 8.0
+auto_visual_delay = true
+history_seconds = 3.0
+
+[view.layout]
+count = 4                    # 2x2
+
+[view.display]
+target_fps = 30
+antialias = false
+glow = false
+persistence = false
+line_width = 1.5
+
+[[view.scopes]]
+name = "L"
+source = { channel = 0 }
+
+[[view.scopes]]
+name = "R"
+source = { channel = 1 }
+
+[[view.scopes]]
+name = "XY"
+mode = "XY"
+source = { pair = [0, 1] }
+time_per_div = 0.002
+
+[[view.scopes]]
+name = "L+R"
+mode = "Overlay"
+overlay_mask = 3

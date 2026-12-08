@@ -1,0 +1,33 @@
+# Full-screen kiosk on a Raspberry Pi running Raspberry Pi OS *Lite* (no desktop).
+# cage is a minimal Wayland compositor that shows exactly one full-screen app.
+#
+#   sudo apt install cage
+#   sudo cp target/.../rscope /usr/local/bin/
+#   sudo cp packaging/rscope-kiosk.service /etc/systemd/system/
+#   sudo systemctl disable --now getty@tty1     # free tty1 for the kiosk
+#   sudo systemctl enable --now rscope-kiosk
+#
+# Change User= (and the uid in XDG_RUNTIME_DIR) if your user is not "pi"/1000.
+[Unit]
+Description=rscope oscilloscope (kiosk)
+After=systemd-user-sessions.service sound.target
+Conflicts=getty@tty1.service
+
+[Service]
+User=pi
+PAMName=login
+TTYPath=/dev/tty1
+StandardInput=tty
+StandardOutput=journal
+StandardError=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+Environment=XDG_RUNTIME_DIR=/run/user/1000
+Environment=RUST_LOG=warn
+# -s: allow VT switching. rscope starts full screen by default.
+ExecStart=/usr/bin/cage -s -- /usr/local/bin/rscope
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical.target
